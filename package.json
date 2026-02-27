@@ -1,0 +1,17 @@
+{
+  "name": "alucar",
+  "version": "1.0.0",
+  "description": "Sistema de aluguel de carros",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-handlebars": "^7.0.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

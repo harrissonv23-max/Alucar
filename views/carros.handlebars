@@ -1,0 +1,19 @@
+<div class="container">
+  <h2 class="section-title">Carros Disponíveis</h2>
+  <ul class="cards-grid">
+    {{#each carros}}
+    <li class="card">
+      <div class="card-info">
+        <img src="{{imagem}}" alt="Foto do {{modelo}}" class="carro-img">
+        <strong>{{modelo}}</strong>
+      </div>
+      <p class="price">R$ {{preco}},00<span>/dia</span></p>
+      <button type="button" onclick="adicionarCarrinho({{id}}, '{{modelo}}', {{preco}})">
+        Adicionar ao carrinho
+      </button>
+    </li>
+    {{/each}}
+  </ul>
+</div>
+
+<script src="/js/carrinho.js"></script>
