@@ -1,5 +1,20 @@
 // Carrega o carrinho do localStorage (ou array vazio)
 let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+let diasLocacao = Number(localStorage.getItem('diasLocacao')) || 1;
+
+function obterDiasLocacao() {
+    if (!Number.isFinite(diasLocacao) || diasLocacao < 1) {
+        diasLocacao = 1;
+    }
+
+    return Math.floor(diasLocacao);
+}
+
+function salvarDiasLocacao(valor) {
+    const diasValidos = Number(valor);
+    diasLocacao = Number.isFinite(diasValidos) && diasValidos > 0 ? Math.floor(diasValidos) : 1;
+    localStorage.setItem('diasLocacao', String(diasLocacao));
+}
 
 // Adiciona um carro ao carrinho e salva no localStorage
 function adicionarCarrinho(id, modelo, preco) {
@@ -29,15 +44,22 @@ function limparCarrinho() {
 function carregarCarrinho() {
     const lista = document.getElementById('lista-carrinho');
     const totalSpan = document.getElementById('total');
+    const subtotalSpan = document.getElementById('subtotal-diaria');
+    const diasInput = document.getElementById('dias-locacao');
+
+    if (diasInput) {
+        diasInput.value = obterDiasLocacao();
+    }
 
     if (!lista) return;
 
     lista.innerHTML = '';
-    let total = 0;
+    let subtotalDiaria = 0;
 
     if (carrinho.length === 0) {
         lista.innerHTML = '<li class="carrinho-vazio">Seu carrinho está vazio.</li>';
         if (totalSpan) totalSpan.textContent = 'R$ 0,00';
+        if (subtotalSpan) subtotalSpan.textContent = 'R$ 0,00';
         return;
     }
 
@@ -46,13 +68,31 @@ function carregarCarrinho() {
         li.innerHTML = `
             <span>${item.modelo}</span>
             <span>${formatarMoeda(item.preco)}/dia</span>
-            <button class="btn-remover" onclick="removerItem(${index})">✕</button>
+            <button class="btn-remover" onclick="removerItem(${index})" aria-label="Remover item">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
         `;
         lista.appendChild(li);
-        total += item.preco;
+        subtotalDiaria += item.preco;
     });
 
-    if (totalSpan) totalSpan.textContent = formatarMoeda(total);
+    if (subtotalSpan) subtotalSpan.textContent = formatarMoeda(subtotalDiaria);
+
+    const totalLocacao = subtotalDiaria * obterDiasLocacao();
+    if (totalSpan) totalSpan.textContent = formatarMoeda(totalLocacao);
+}
+
+function configurarDiasLocacao() {
+    const diasInput = document.getElementById('dias-locacao');
+    if (!diasInput) return;
+
+    diasInput.value = obterDiasLocacao();
+
+    diasInput.addEventListener('input', (event) => {
+        salvarDiasLocacao(event.target.value);
+        event.target.value = obterDiasLocacao();
+        carregarCarrinho();
+    });
 }
 
 // Formata valor numérico para moeda BRL
@@ -86,5 +126,6 @@ function atualizarContadorNav() {
 }
 
 // Inicializa ao carregar a página
+configurarDiasLocacao();
 carregarCarrinho();
 atualizarContadorNav();

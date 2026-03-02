@@ -1,15 +1,45 @@
 <div class="container">
-    <h1>Resumo do Aluguel</h1>
+    <div class="carrinho-page">
+        <div class="carrinho-header">
+            <h1>Seu Carrinho</h1>
+            <p class="carrinho-subtitle">Revise os veículos selecionados antes de confirmar</p>
+        </div>
 
-    <ul id="lista-carrinho" class="cards-grid carrinho-lista"></ul>
+        <div class="carrinho-layout">
+            <!-- Lista de itens -->
+            <div class="carrinho-items">
+                <ul id="lista-carrinho" class="carrinho-lista"></ul>
+            </div>
 
-    <div class="carrinho-rodape">
-        <p><strong>Total da diária:</strong> <span id="total">R$ 0,00</span></p>
-        <div class="carrinho-acoes">
-            <button type="button" class="btn-secundario" onclick="limparCarrinho()">Limpar carrinho</button>
-            <a href="/confirmacao" class="btn-primary">Confirmar Aluguel</a>
+            <!-- Resumo da reserva -->
+            <aside class="carrinho-resumo">
+                <h3>Resumo da reserva</h3>
+                <div class="resumo-linha dias-locacao-linha">
+                    <label for="dias-locacao">Dias de locação</label>
+                    <input type="number" id="dias-locacao" min="1" value="1">
+                </div>
+                <div class="resumo-linha resumo-info">
+                    <span>Diária dos veículos</span>
+                    <strong id="subtotal-diaria">R$ 0,00</strong>
+                </div>
+                <div class="resumo-linha">
+                    <span>Total da locação</span>
+                    <strong id="total">R$ 0,00</strong>
+                </div>
+                <div class="resumo-linha resumo-info">
+                    <span><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro incluso</span>
+                    <span class="tag-green">Grátis</span>
+                </div>
+                <div class="resumo-linha resumo-info">
+                    <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Retirada no local</span>
+                    <span class="tag-green">Grátis</span>
+                </div>
+                <hr class="divider">
+                <a href="/confirmacao" class="btn-primary btn-block">Confirmar reserva →</a>
+                <button type="button" class="btn-ghost btn-block" onclick="limparCarrinho()">
+                    Limpar carrinho
+                </button>
+            </aside>
         </div>
     </div>
 </div>
-
-<script src="/js/carrinho.js"></script>

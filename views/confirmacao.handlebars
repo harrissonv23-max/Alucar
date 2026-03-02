@@ -1,12 +1,31 @@
 <div class="container">
-    <div class="confirmacao">
-        <h1>Reserva confirmada! 🎉</h1>
-        <p>
-            Seu veículo foi reservado com sucesso.
-            Nossa equipe entrará em contato para os próximos passos.
+    <div class="confirmacao-page">
+        <div class="confirmacao-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
+        <h1>Reserva confirmada!</h1>
+        <p>Seu veículo foi reservado com sucesso. Nossa equipe entrará em contato em breve para finalizar os detalhes.
         </p>
+
+        <div class="confirmacao-detalhes">
+            <div class="detalhe-item">
+                <span class="detalhe-label">Status</span>
+                <span class="detalhe-valor tag-green">Confirmado</span>
+            </div>
+            <div class="detalhe-item">
+                <span class="detalhe-label">Próximo passo</span>
+                <span class="detalhe-valor">Aguardar contato da equipe</span>
+            </div>
+            <div class="detalhe-item">
+                <span class="detalhe-label">Suporte</span>
+                <span class="detalhe-valor"><i class="bi bi-telephone-fill" aria-hidden="true"></i> (11) 99999-9999</span>
+            </div>
+        </div>
+
         <a href="/" class="btn-primary">Voltar ao início</a>
     </div>
 </div>
 
-<script src="/js/carrinho.js"></script>
+<script>
+    // Limpa o carrinho após a confirmação
+    localStorage.removeItem('carrinho');
+    localStorage.removeItem('diasLocacao');
+</script>
